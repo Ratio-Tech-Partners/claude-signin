@@ -23,11 +23,15 @@ Anthropic opened **Sign in with Claude** on December 16, 2026. It's OpenID Conne
 
 `claude-signin` handles all nine, and every one is a test that fails if the check is removed.
 
+<p align="center"><a href="https://claude-signin.zi1cc5.easypanel.host"><b>Website and live protocol monitor →</b></a></p>
+
 ## Install
 
 ```bash
-npm install claude-signin
+npm install github:Ratio-Tech-Partners/claude-signin
 ```
+
+> **Coming soon:** `npm install claude-signin` from the npm registry. Until then, install from GitHub as above (it builds on install).
 
 Register an OAuth app in the [Claude Console](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup) (choose **Sign in with Claude for individuals**) and copy its client ID.
 
@@ -113,5 +117,9 @@ Complete the sign-in on the device that started it. Use a loopback redirect URI 
 Anthropic's sign-in is in **beta**. All protocol values live in `src/constants.ts`, and a weekly CI job compares them with the live discovery document. Better Auth and Auth.js adapters are next ([SPEC.md §9](SPEC.md)).
 
 Not affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic, PBC.
+
+## Website
+
+`site/` is the project website: a landing page and a dashboard (live protocol monitor, ID token inspector, configuration checker) behind a PIN. Run it with `npm run build && DASHBOARD_PIN=… PUBLIC_ORIGIN=http://localhost:8080 npm run site`, or `docker build -t claude-signin-site .`. Share images and icons are rendered by `.github/workflows/brand.yml` from `site/brand/`.
 
 MIT © Ratio Tech Partners

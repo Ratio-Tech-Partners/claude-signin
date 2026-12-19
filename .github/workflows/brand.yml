@@ -1,0 +1,37 @@
+name: Brand images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/brand/**", "scripts/brand.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the renderer outside the project
+        run: |
+          mkdir -p /tmp/brand && cd /tmp/brand && npm init -y >/dev/null
+          npm i --no-audit --no-fund puppeteer-core@24 @fontsource/inter@5.2.8
+      - name: Render share image and icons
+        run: |
+          mkdir -p site/brand/fonts
+          cp /tmp/brand/node_modules/@fontsource/inter/files/inter-latin-{500,800}-normal.woff2 site/brand/fonts/
+          cp scripts/brand.mjs /tmp/brand/brand.mjs
+          node /tmp/brand/brand.mjs
+          ls -la site/public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand
+          path: |
+            site/public/og.png
+            site/public/favicon.svg
+            site/public/favicon.ico
+            site/public/apple-touch-icon.png
+            site/public/icon-192.png
+            site/public/icon-512.png
