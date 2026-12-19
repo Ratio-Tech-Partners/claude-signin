@@ -1,0 +1,10 @@
+export { createClaudeSignIn } from "./signin.js";
+export type { ClaudeSignIn, ClaudeSignInConfig, ClientAuth, PendingSignIn, SignInResult, ClaudeTokens, CallbackParams } from "./signin.js";
+export type { ClaudeClaims } from "./claims.js";
+export { ClaudeSignInError } from "./errors.js";
+export type { ClaudeSignInErrorCode } from "./errors.js";
+export { emailsEqual, resolveAccount, compareRefreshedEmail } from "./linking.js";
+export type { AccountLookup, AccountDecision } from "./linking.js";
+export { sealPending, openPending } from "./pending.js";
+export { CLAUDE_PROVIDER, ISSUER, DISCOVERY_URL } from "./constants.js";
+export type { ProviderEndpoints, Scope, IdTokenAlg } from "./constants.js";

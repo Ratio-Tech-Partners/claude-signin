@@ -1,0 +1,26 @@
+{
+  "name": "claude-signin",
+  "version": "0.1.0",
+  "description": "Sign in with Claude, done right: OIDC + PKCE with every check Anthropic's docs require. Zero dependencies, runs on Node, Bun, Deno and edge runtimes.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./web": { "types": "./dist/web.d.ts", "default": "./dist/web.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE", "SECURITY.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && NODE_ENV=test node --test --test-concurrency=1 tests/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": ["claude", "anthropic", "oidc", "openid-connect", "oauth", "pkce", "sign-in", "login", "authentication"],
+  "repository": { "type": "git", "url": "https://github.com/Ratio-Tech-Partners/claude-signin.git" },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
