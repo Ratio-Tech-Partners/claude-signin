@@ -89,7 +89,8 @@ export const { login, callback } = createWebHandlers({
     return startYourSession(decision);
   },
 });</code></pre>
-<div class="install"><div><h3>Install</h3><pre><code class="wrap">npm install https://github.com/Ratio-Tech-Partners/claude-signin/releases/download/v0.1.0/claude-signin-0.1.0.tgz</code></pre>
+<div class="install"><div><h3>Install</h3><pre><code>curl -fsSLO https://github.com/Ratio-Tech-Partners/claude-signin/releases/download/v0.1.1/claude-signin-0.1.1.tgz
+npm install ./claude-signin-0.1.1.tgz</code></pre>
 <p class="muted"><span class="pill">Coming soon</span> <code>npm install claude-signin</code> on the npm registry.</p></div>
 <div><h3>Next up</h3><p>Adapters for Better Auth and Auth.js, then Python and Laravel. Anthropic's sign-in is in beta: a weekly job checks the live discovery document against the library's constants.</p></div></div>
 </section>

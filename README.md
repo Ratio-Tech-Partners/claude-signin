@@ -28,10 +28,11 @@ Anthropic opened **Sign in with Claude** on December 16, 2026. It's OpenID Conne
 ## Install
 
 ```bash
-npm install https://github.com/Ratio-Tech-Partners/claude-signin/releases/download/v0.1.0/claude-signin-0.1.0.tgz
+curl -fsSLO https://github.com/Ratio-Tech-Partners/claude-signin/releases/download/v0.1.1/claude-signin-0.1.1.tgz
+npm install ./claude-signin-0.1.1.tgz
 ```
 
-> **Coming soon:** `npm install claude-signin` from the npm registry. Until then, install the prebuilt package attached to the GitHub release, as above. (`npm install github:…` is refused by npm 12 unless you pass `--allow-git=all`.)
+> **Coming soon:** `npm install claude-signin` from the npm registry. Until then, download the prebuilt package from the GitHub release and install the file, as above. npm 12 refuses to install straight from a git repository or a URL unless you pass `--allow-git=all` or `--allow-remote=all`; a downloaded file works on every npm version.
 
 Register an OAuth app in the [Claude Console](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup) (choose **Sign in with Claude for individuals**) and copy its client ID.
 
